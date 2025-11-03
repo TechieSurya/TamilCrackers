@@ -1,51 +1,40 @@
-import React from "react";
-import {
-  LayoutDashboard,
-  Package,
-  Users,
-  DollarSign,
-  FileText,
-} from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { Home,  IdCardLanyard, Users, DollarSign, Flag, Settings  } from "lucide-react";
 
-const Sidebar = () => {
-  const menu = [
-    { name: "Dashboard", icon: <LayoutDashboard size={18} />, path: "/" },
-    { name: "Products", icon: <Package size={18} />, path: "/products" },
-    { name: "Customers", icon: <Users size={18} />, path: "/customers" },
-    { name: "Expenses", icon: <DollarSign size={18} />, path: "/expenses" },
-    { name: "Reports", icon: <FileText size={18} />, path: "/reports" },
-  ];
 
+const links = [
+  { to: "/dashboard", label: "Dashboard", icon: <Home size={18} /> },
+  { to: "/customers", label: "Customers", icon:<Users size={18} /> },
+  { to: "/employees", label: "Employees", icon: <IdCardLanyard size={18} />},
+  { to: "/billing", label: "Billing", icon: <DollarSign size={18} /> },
+  { to: "/reports", label: "Reports", icon: <Flag size={18} />  },
+  { to: "/settings", label: "Settings", icon: <Settings size={18} /> },
+  { to: "/products", label: "Products", icon: <Home size={18} /> },
+];
+
+export default function Sidebar() {
+  const location = useLocation();
   return (
-    <div className="h-screen w-64 bg-white border-r shadow-sm flex flex-col">
-      {/* Header */}
-      <div className="p-6 border-b">
-        <h1 className="text-2xl font-bold text-blue-600">Admin Panel</h1>
-        <p className="text-sm text-gray-500 mt-1">Business Management</p>
-      </div>
-
-      {/* Menu */}
-      <div className="flex-1 p-4">
-        {menu.map((item) => (
-          <NavLink
-            key={item.name}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 mb-2 rounded-lg font-medium transition ${
-                isActive
-                  ? "bg-blue-600 text-white"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`
-            }
-          >
-            {item.icon}
-            <span>{item.name}</span>
-          </NavLink>
+    <aside className="w-56 bg-gray-800 text-gray-100 min-h-screen p-4">
+      <h2 className="text-xl font-bold mb-4 text-center">Admin Panel</h2>
+      <ul className="space-y-2">
+        {links.map((l) => (
+          <li key={l.to}>
+            <Link
+              to={l.to}
+              className={`block px-3 py-2 rounded-md hover:bg-gray-700 ${
+                location.pathname === l.to ? "bg-gray-700" : ""
+              }`}
+            >
+              <div className="flex gap-1">
+                {l.icon}
+              {l.label}
+              </div>
+              
+            </Link>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </aside>
   );
-};
-
-export default Sidebar;
+}

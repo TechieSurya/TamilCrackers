@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Search, Trash2, Edit, Home, Package, Layers } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useProducts } from "/src/context/ProductContext";
+import { collection, addDoc, getDocs, deleteDoc, doc } from "firebase/firestore";
+import { db } from "/src/firebase/config";
 
-const Dashboard = () => {
+const Products = () => {
   const { products, setProducts } = useProducts();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -38,6 +40,15 @@ const Dashboard = () => {
     { value: "giftbox", label: "Gift Box" },
   ];
 
+  useEffect(() => {
+  async function fetchProducts() {
+    const querySnapshot = await getDocs(collection(db, "products"));
+    const fetched = querySnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    setProducts(fetched);
+  }
+  fetchProducts();
+}, [setProducts]);
+
   const [formData, setFormData] = useState({
     img: null,
     name: "",
@@ -66,10 +77,18 @@ const Dashboard = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const newProduct = { ...formData, id: Date.now() };
-    setProducts([...products, newProduct]); // ✅ direct add to context
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const newProduct = {
+    ...formData,
+    inStock: Boolean(formData.inStock),
+    createdAt: new Date(),
+  };
+
+  try {
+    const docRef = await addDoc(collection(db, "products"), newProduct);
+    setProducts([...products, { ...newProduct, id: docRef.id }]);
     setIsOpen(false);
 
     setFormData({
@@ -81,11 +100,21 @@ const Dashboard = () => {
       category: "",
       brand: "",
     });
-  };
+  } catch (err) {
+    console.error("Error adding product:", err);
+  }
+};
 
-  const handleDelete = (id) => {
+
+  const handleDelete = async (id) => {
+  try {
+    await deleteDoc(doc(db, "products", id));
     setProducts(products.filter((p) => p.id !== id));
-  };
+  } catch (err) {
+    console.error("Error deleting product:", err);
+  }
+};
+
 
   const filteredProducts = products.filter((p) => {
     const matchesSearch = p.name?.toLowerCase().includes(search.toLowerCase());
@@ -187,7 +216,7 @@ const Dashboard = () => {
             </div>
           )}
 
-          <div className="flex flex-wrap gap-3 border rounded-md p-3">
+          <div className="flex flex-wrap gap-3 rounded-md p-3">
             <div className="flex items-center border rounded-md px-3 py-2 w-full sm:w-1/2 lg:flex-1">
               <Search size={18} className="text-gray-500 mr-2" />
               <input type="text" placeholder="Search crackers..." value={search} onChange={(e) => setSearch(e.target.value)} className="outline-none w-full text-sm" />
@@ -273,4 +302,4 @@ const Dashboard = () => {
   );
 };
 
-export default Dashboard;
+export default Products;

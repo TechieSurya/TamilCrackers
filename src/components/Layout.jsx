@@ -10,6 +10,8 @@ const Layout = () => {
     { path: "/manageproduct", label: "Manage Products", icon: <Package size={18} /> },
     { path: "/customers", label: "Customer Management", icon: <Users size={18} /> },
     { path: "/incomeexpenses", label: "Income & Expenses", icon: <DollarSign size={18} /> },
+    { path: "/dashboardpage", label: "DashBoard", icon: <DollarSign size={18} /> },
+    { path: "/employees", label: "Employees", icon: <DollarSign size={18} /> },
   ];
 
   return (
