@@ -6,6 +6,7 @@ const links = [
   { to: "/dashboard", label: "Dashboard", icon: <Home size={18} /> },
   { to: "/customers", label: "Customers", icon:<Users size={18} /> },
   { to: "/employees", label: "Employees", icon: <IdCardLanyard size={18} />},
+  { to: "/expense", label: "Expense", icon: <DollarSign size={18} /> },
   { to: "/billing", label: "Billing", icon: <DollarSign size={18} /> },
   { to: "/reports", label: "Reports", icon: <Flag size={18} />  },
   { to: "/settings", label: "Settings", icon: <Settings size={18} /> },

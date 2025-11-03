@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
-import { getCustomers, addCustomer, deleteCustomer } from "/src/firebase/customers";
+import {
+  getCustomers,
+  addCustomer,
+  deleteCustomer,
+} from "/src/firebase/customers";
 import { formatDate } from "/src/utils/dateUtils";
 import Table from "../components/Table";
 
 export default function Customers() {
   const [customers, setCustomers] = useState([]);
-  const [newCustomer, setNewCustomer] = useState({ name: "", phone: "", city: "" });
+  const [newCustomer, setNewCustomer] = useState({
+    name: "",
+    phone: "",
+    city: "",
+    description: "",
+    orderDetails: "",
+    price: "",
+  });
 
   useEffect(() => {
     async function fetchCustomers() {
@@ -16,9 +27,25 @@ export default function Customers() {
   }, []);
 
   async function handleAdd() {
-    if (!newCustomer.name || !newCustomer.phone) return alert("Enter all details");
-    await addCustomer(newCustomer);
-    setNewCustomer({ name: "", phone: "", city: "" });
+    if (!newCustomer.name || !newCustomer.phone || !newCustomer.price)
+      return alert("Enter all details");
+
+    // Add new customer with extra fields
+    await addCustomer({
+      ...newCustomer,
+      price: Number(newCustomer.price),
+      createdAt: new Date(),
+    });
+
+    setNewCustomer({
+      name: "",
+      phone: "",
+      city: "",
+      description: "",
+      orderDetails: "",
+      price: "",
+    });
+
     const list = await getCustomers();
     setCustomers(list);
   }
@@ -34,6 +61,7 @@ export default function Customers() {
     <div className="p-6 bg-gray-50 min-h-screen">
       <h1 className="text-2xl font-bold mb-6">Customers</h1>
 
+      {/* Add Customer Form */}
       <div className="bg-white rounded-2xl p-4 shadow mb-6">
         <h2 className="text-lg font-semibold mb-3">Add New Customer</h2>
         <div className="flex flex-wrap gap-3">
@@ -41,19 +69,50 @@ export default function Customers() {
             className="border px-3 py-2 rounded-lg flex-1"
             placeholder="Name"
             value={newCustomer.name}
-            onChange={(e) => setNewCustomer({ ...newCustomer, name: e.target.value })}
+            onChange={(e) =>
+              setNewCustomer({ ...newCustomer, name: e.target.value })
+            }
           />
           <input
             className="border px-3 py-2 rounded-lg flex-1"
             placeholder="Phone"
             value={newCustomer.phone}
-            onChange={(e) => setNewCustomer({ ...newCustomer, phone: e.target.value })}
+            onChange={(e) =>
+              setNewCustomer({ ...newCustomer, phone: e.target.value })
+            }
           />
           <input
             className="border px-3 py-2 rounded-lg flex-1"
             placeholder="City"
             value={newCustomer.city}
-            onChange={(e) => setNewCustomer({ ...newCustomer, city: e.target.value })}
+            onChange={(e) =>
+              setNewCustomer({ ...newCustomer, city: e.target.value })
+            }
+          />
+          <input
+            className="border px-3 py-2 rounded-lg flex-1"
+            placeholder="Order Details"
+            value={newCustomer.orderDetails}
+            onChange={(e) =>
+              setNewCustomer({ ...newCustomer, orderDetails: e.target.value })
+            }
+          />
+          <input
+            className="border px-3 py-2 rounded-lg flex-1"
+            placeholder="Description"
+            value={newCustomer.description}
+            onChange={(e) =>
+              setNewCustomer({ ...newCustomer, description: e.target.value })
+            }
+          />
+          <input
+            type="number"
+            className="border px-3 py-2 rounded-lg flex-1"
+            placeholder="Price (₹)"
+            value={newCustomer.price}
+            onChange={(e) =>
+              setNewCustomer({ ...newCustomer, price: e.target.value })
+            }
           />
           <button
             className="bg-black text-white px-4 py-2 rounded-lg"
@@ -64,12 +123,25 @@ export default function Customers() {
         </div>
       </div>
 
+      {/* Customer Table */}
       <Table
-        headers={["Name", "Phone", "City", "Created At", "Actions"]}
+        headers={[
+          "Name",
+          "Phone",
+          "City",
+          "Order",
+          "Description",
+          "Price (₹)",
+          "Created At",
+          "Actions",
+        ]}
         rows={customers.map((c) => [
           c.name,
           c.phone,
           c.city,
+          c.orderDetails || "-",
+          c.description || "-",
+          `₹${c.price?.toLocaleString() || 0}`,
           formatDate(c.createdAt?.toDate?.() || new Date()),
           <button
             onClick={() => handleDelete(c.id)}

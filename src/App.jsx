@@ -15,6 +15,7 @@ import Settings from "./pages/Settings";
 import Employees from "./pages/Employees";
 import AdminLayout from "./layouts/AdminLayout";
 import Products from "./components/Products";
+import Expense from "./pages/Expense";
 
 function App() {
   return (
@@ -25,13 +26,13 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
-           
+
             {/* Protected Routes */}
             <Route element={<AdminLayout />}>
               <Route path="/dashboard" element={<DashBoard />} />
               <Route path="/employees" element={<Employees />} />
               <Route path="/customers" element={<Customers />} />
-
+              <Route path="/expense" element={<Expense />} />
               <Route path="/billing" element={<Billing />} />
               <Route path="/invoice/:id" element={<InvoicePrint />} />
               <Route path="/reports" element={<Reports />} />
