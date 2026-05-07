@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "/src/firebase/config";
 import { formatMoney } from "/src/utils/formatMoney";
-import { formatDate } from "/src/utils/dateUtils";
+import { formatDate } from "/src/utils/formatDate";
 
 export default function InvoicePrint() {
   const { id } = useParams();

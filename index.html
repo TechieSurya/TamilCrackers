@@ -1,13 +1,30 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>veeranthunai</title>
+    <title>Tamil Crackers</title>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script src="https://www.google.com/jsapi"></script>
+    <script>
+      function loadGoogleTransliteration() {
+        if (window.google && google.load) {
+          google.load("elements", "1", {
+            packages: "transliteration",
+            callback: function () {
+              console.log("✅ Google Transliteration API Loaded");
+              window.googleTransliterationReady = true;
+            },
+          });
+        } else {
+          console.error("❌ Google Transliteration API not available.");
+        }
+      }
+      loadGoogleTransliteration();
+    </script>
   </body>
 </html>

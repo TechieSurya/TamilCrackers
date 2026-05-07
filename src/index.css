@@ -1,1 +1,154 @@
 @import "tailwindcss";
+
+/* Smooth transitions and font setup */
+
+body {
+  background-color: #f8fafc; /* soft gray */
+  color: #1e293b;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Card and Table refinements */
+.card-shadow {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e8f0;
+}
+
+.card-hover:hover {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Table rows */
+.table-row:hover {
+  background-color: #f9fafb;
+}
+
+
+@layer base {
+  :root {
+    /* Tekno Spot CRM Design System - Modern White Theme */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Tekno Spot Brand Colors */
+    --primary: 213 88% 60%; /* Blue #4186f4 */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 213 88% 55%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 215 25% 15%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 213 88% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 90% 58%; /* Red #ea4232 */
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 69% 42%; /* Green #189b44 */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 44 100% 52%; /* Yellow #f9bd06 */
+    --warning-foreground: 215 25% 15%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 96%;
+    --ring: 213 88% 60%;
+
+    --radius: 0.5rem;
+
+    /* Tekno Spot Brand Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(213 88% 60%), hsl(213 88% 70%));
+    --gradient-success: linear-gradient(135deg, hsl(142 69% 42%), hsl(142 69% 52%));
+    --gradient-warning: linear-gradient(135deg, hsl(44 100% 52%), hsl(44 100% 62%));
+    --gradient-danger: linear-gradient(135deg, hsl(4 90% 58%), hsl(4 90% 68%));
+    
+    /* Modern Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+    /* Sidebar theme */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 25% 15%;
+    --sidebar-primary: 213 88% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 95%;
+    --sidebar-accent-foreground: 215 25% 15%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 213 88% 60%;
+  }
+}
+
+@layer utilities {
+  /* Modern card styles */
+  .card-modern {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-sm);
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .card-modern:hover {
+    box-shadow: var(--shadow-md);
+  }
+  
+  /* Tekno Spot brand gradients */
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-success {
+    background: var(--gradient-success);
+  }
+  
+  .bg-gradient-warning {
+    background: var(--gradient-warning);
+  }
+  
+  .bg-gradient-danger {
+    background: var(--gradient-danger);
+  }
+  
+  /* Brand color utilities */
+  .text-tekno-blue {
+    color: hsl(213 88% 60%);
+  }
+  
+  .text-tekno-yellow {
+    color: hsl(44 100% 52%);
+  }
+  
+  .text-tekno-red {
+    color: hsl(4 90% 58%);
+  }
+  
+  .text-tekno-green {
+    color: hsl(142 69% 42%);
+  }
+  
+  .bg-tekno-blue {
+    background-color: hsl(213 88% 60%);
+  }
+  
+  .bg-tekno-yellow {
+    background-color: hsl(44 100% 52%);
+  }
+  
+  .bg-tekno-red {
+    background-color: hsl(4 90% 58%);
+  }
+  
+  .bg-tekno-green {
+    background-color: hsl(142 69% 42%);
+  }
+}

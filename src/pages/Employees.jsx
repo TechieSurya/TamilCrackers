@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getEmployees, addEmployee, deleteEmployee } from "/src/firebase/employees";
 import { paySalary } from "/src/firebase/salaries";
 import Table from "/src/components/Table";
-import { formatDate } from "/src/utils/dateUtils";
+import { formatDate } from "/src/utils/formatDate";
 import { formatMoney } from "/src/utils/formatMoney";
 
 export default function Employees() {

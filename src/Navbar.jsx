@@ -14,7 +14,7 @@ const Navbar = () => {
     <header className="w-full flex items-center justify-between px-8 py-3 bg-white shadow-sm">
       {/* Logo Section */}
       <div className="flex items-center space-x-3">
-        <img src={logo} alt="Logo" className="h-14 w-auto" />
+        <img src={logo} alt="Logo" className="h-26 w-auto" />
       </div>
 
       {/* Right Section 

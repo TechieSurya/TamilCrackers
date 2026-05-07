@@ -1,17 +1,16 @@
 import { db } from "./config";
-import { collection, addDoc, updateDoc, deleteDoc, doc, getDocs } from "firebase/firestore";
+import { collection, addDoc, getDocs, deleteDoc, doc, Timestamp } from "firebase/firestore";
+
+const coll = collection(db, "customers");
 
 export async function getCustomers() {
-  const snapshot = await getDocs(collection(db, "customers"));
-  return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+  const snapshot = await getDocs(coll);
+  return snapshot.docs.map((docSnap) => ({ id: docSnap.id, ...docSnap.data() }));
 }
 
 export async function addCustomer(data) {
-  await addDoc(collection(db, "customers"), data);
-}
-
-export async function updateCustomer(id, data) {
-  await updateDoc(doc(db, "customers", id), data);
+  const docRef = await addDoc(coll, { ...data, createdAt: Timestamp.now() });
+  return docRef;
 }
 
 export async function deleteCustomer(id) {
